@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daa Art House</title>
+<meta name="description" content="Daa Art House is a handpan and percussion academy in Richmond Hill and Thornhill. Group classes in handpan, djembe, daf and darbuka for adults and kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto+Condensed:wght@400;700&family=Roboto:wght@300;400&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="fa/css/all.min.css">
+<style>
+/* Layout follows the "Dance Studio" ThemeForest template (designthemes):
+   full-screen colour-washed slider, intro with quote, counters, cut-out feature,
+   five-image genre strip, dotted-frame block, colour band, posts, pricing over photo, footer.
+   Colours swapped for the Daa Art logo: mauve rose, deep plum, logo gold. */
+:root{--rose:#a3455e;--rose2:#c04f70;--plum:#4a1631;--plum2:#2e0c1e;--gold:#e2ae45;--gold2:#f6d488;--ink:#2b2b2b;--mute:#6b666a;--line:#ececec;--soft:#f6f2f3;
+--hero:'Montserrat',sans-serif;--head:'Roboto Condensed','Arial Narrow',sans-serif;--sub:'Roboto',sans-serif;--body:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;--text:'Cormorant Garamond','Cormorant',Garamond,Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/poppins-300.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-700.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-500.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-600.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cormorant-700.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-500i.woff2) format('woff2')}
+@font-face{font-family:'Kaushan Script';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/kaushan-script.woff2) format('woff2')}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+body{margin:0;font:500 20px/1.6 var(--text);color:#5a5357;background:#fff;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
+.wrap{max-width:1110px;margin:0 auto;padding:0 20px}
+.sec{padding:100px 0}
+.kicker{font:300 22px/1.3 var(--sub);color:var(--ink);margin:0}
+.bar{display:block;width:60px;height:3px;background:var(--rose);margin:14px 0 18px}
+.bar{position:relative}
+.bar::after{content:"\f001";font:900 13px/1 "Font Awesome 6 Free";position:absolute;left:100%;top:-6px;margin-left:9px;color:var(--rose)}
+.count .bar::after,.team .bar::after{content:none}
+.band .bar::after{color:var(--plum)}.plans .bar::after{color:#fff}.foot .bar::after{color:var(--gold)}
+.center{text-align:center}.center .bar{margin-inline:auto;transform:translateX(-11px)}
+.hasnotes{position:relative;overflow:hidden}
+.hasnotes>.wrap{position:relative;z-index:1}
+.notes{position:absolute;inset:0;z-index:0;pointer-events:none;color:var(--rose)}
+.notes svg{position:absolute;fill:currentColor;stroke:none;animation:nfloat var(--t,9s) ease-in-out infinite alternate}
+.notes .staff{left:0;top:8%;width:100%;height:150px;fill:none;stroke:currentColor;stroke-width:1.5;opacity:.1;animation:none}
+.foot .notes{color:#fff}.band .notes{color:var(--plum)}
+@keyframes nfloat{from{transform:translateY(0) rotate(var(--r,0deg))}to{transform:translateY(-22px) rotate(calc(var(--r,0deg) + 8deg))}}
+.riser{position:fixed;left:44px;bottom:70px;z-index:44;color:var(--gold);pointer-events:none;animation:rise 3.2s ease-out forwards}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,30px),-240px) rotate(var(--rr,20deg)) scale(1.3)}}
+.title{font-size:clamp(28px,3.4vw,38px);line-height:1.15;text-transform:uppercase;color:var(--plum)}
+.btn2{display:inline-block;position:relative;padding:12px 30px;font:700 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--plum);border:2px solid var(--plum);background:#fff}
+.btn2::after{content:"";position:absolute;inset:4px -6px -6px 4px;border:2px solid var(--plum);pointer-events:none;transition:inset .2s}
+.btn2:hover::after{inset:0}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .35s,box-shadow .35s}
+.hdr.stuck{background:#2e0c1ef0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 28px -12px #000c}
+.hdr .wrap{transition:padding .35s}
+.hdr.stuck .wrap{padding-top:8px;padding-bottom:8px}
+.hdr.stuck .brand img{width:60px;height:60px}
+.brand b{font:700 19px var(--head);color:#fff;text-transform:uppercase;letter-spacing:.04em;opacity:0;transform:translateX(-8px);transition:all .35s}
+.hdr.stuck .brand b{opacity:1;transform:none}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 2px #ffffff55;transition:width .35s,height .35s}
+.nav{display:flex;gap:30px;align-items:center}
+.nav a{position:relative;font:700 15px var(--head);text-transform:uppercase;color:#fff;letter-spacing:.02em;padding:6px 0}
+.nav a:not(.reg)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.nav .reg{border:2px solid var(--gold);background:var(--gold);color:var(--plum2);padding:8px 18px;transition:all .2s}
+.nav .reg:hover{background:#fff;border-color:#fff;color:var(--plum)}
+@media(max-width:560px){.brand img{width:76px;height:76px}}
+.burger{display:none;width:46px;height:46px;border:2px solid #fff;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:960px){.burger{display:block}.nav{display:none;position:absolute;top:100%;right:20px;left:20px;flex-direction:column;align-items:stretch;gap:0;background:var(--plum2);padding:10px 20px}.nav.open{display:flex}.nav a{padding:12px 0;border-bottom:1px solid #ffffff1f}.nav .reg{margin:12px 0;text-align:center}}
+</style>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Daa Art House home"><img src="img/logo.jpg" alt="Daa Art logo"><b>Daa Art House</b></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav" id="nav">
+      <a class="on" href="#top">Home</a><a href="#studio">Our studio</a><a href="#classes">Classes</a><a href="#programs">Programs</a><a href="#plans">Plans</a><a href="#contact">Contact</a><a class="reg" href="#plans">Register</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;height:100vh;min-height:620px;max-height:980px;overflow:hidden;background:var(--plum2)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 0s 1.3s}
+.slide.on img{transform:scale(1.18);transition:transform 9s linear}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#14090fb3 0%,#14090f33 28%,#14090f40 62%,#14090f99 100%)}
+.slide .cap{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;color:#fff}
+.cap p{display:flex;align-items:center;justify-content:center;gap:18px;text-shadow:0 2px 12px #000b;font:700 clamp(14px,1.35vw,19px)/1.5 var(--head);text-transform:uppercase;letter-spacing:.3em;color:var(--gold2);margin:0 0 14px;opacity:0;transform:translateY(20px);transition:all .8s .3s}
+.cap p::before,.cap p::after{content:"";flex:none;width:54px;height:2px;background:var(--gold)}
+@media(max-width:640px){.cap p{letter-spacing:.2em}.cap p::before,.cap p::after{display:none}}
+.cap h1{position:relative;text-shadow:0 4px 30px #000a;font:400 clamp(54px,9.4vw,134px)/1.08 'Kaushan Script','Brush Script MT',cursive;color:#fff;padding:0 .15em .22em;opacity:0;transform:translateY(30px);transition:all .9s .5s}
+.cap h1::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M4 30C120 6 300 2 596 12 420 14 200 22 4 30z' fill='%23e2ae45'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform:scaleX(0);transform-origin:left;transition:transform .9s 1.1s cubic-bezier(.2,.7,.2,1)}
+.slide.on .cap h1::after{transform:scaleX(1)}
+.cap a{margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:19px 42px;background:var(--gold);color:var(--plum2);font:700 15px var(--body);text-transform:uppercase;letter-spacing:.08em;box-shadow:0 10px 30px -8px #000a;opacity:0;transition:opacity .8s .8s,background .2s,color .2s}
+.cap a:hover{background:#fff;color:var(--plum)}
+.cap a i{font-size:14px}
+.slide.on .cap p,.slide.on .cap h1,.slide.on .cap a{opacity:1;transform:none}
+.dots{position:absolute;bottom:30px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+.dots button{width:14px;height:14px;border-radius:50%;border:0;background:#ffffff80;cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:var(--gold)}
+.timer{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:5}
+.timer.run{animation:timer 6.5s linear forwards}
+@keyframes timer{to{transform:scaleX(1)}}
+.arrows button{position:absolute;top:50%;z-index:5;width:52px;height:52px;border:2px solid #ffffffb0;background:#14090f55;color:#fff;font-size:17px;cursor:pointer;transform:translateY(-50%)}
+.arrows .prev{left:24px}.arrows .next{right:24px}
+@media(max-width:700px){.arrows{display:none}}
+</style>
+<section class="hero" id="top" aria-label="Highlights">
+  <div class="slide on">
+    <img src="img/hero-1.jpg" alt="Daa Art teacher playing handpan among falling autumn leaves" style="object-position:50% 37%">
+    <div class="cap"><p>Specialized handpan &amp; percussion academy</p><h1>Play to the beat</h1><a href="#classes">Our classes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+  </div>
+  <div class="slide">
+    <img src="img/hero-2.jpg" alt="Students in a handpan lesson at the studio" style="object-position:50% 55%">
+    <div class="cap"><p>Handpan, djembe, daf and darbuka in small groups</p><h1>Learn by playing</h1><a href="#programs">See programs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+  </div>
+  <div class="slide">
+    <img src="img/hero-3.jpg" alt="A row of students playing handpans in a group class" style="object-position:60% 50%">
+    <div class="cap"><p>Richmond Hill &amp; Thornhill</p><h1>Dream. Art. Achieve!</h1><a href="#plans">Register now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+  </div>
+  <div class="arrows"><button class="prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button><button class="next" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button></div>
+  <div class="dots" id="dots"></div>
+  <span class="timer" id="timer"></span>
+</section>
+
+<style>
+.mq{background:var(--plum);overflow:hidden;padding:16px 0;white-space:nowrap}
+.mq div{display:inline-flex;align-items:center;gap:40px;padding-right:40px;animation:mq 32s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{font:400 clamp(26px,3vw,40px)/1.3 'Kaushan Script',cursive;color:#fff}
+.mq span:nth-of-type(even){color:var(--gold2)}
+.mq svg{width:26px;height:26px;flex:none}
+@keyframes mq{to{transform:translateX(-100%)}}
+</style>
+<div class="mq" aria-hidden="true" id="mq"></div>
+
+<style>
+.intro{background:var(--soft)}
+.intro .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:70px;align-items:center}
+.intro .kicker{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.intro .bar{margin:12px 0 22px}
+.intro .title{font-size:clamp(30px,3.6vw,42px)}
+.quote{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;margin-top:26px}
+.quote p{font-style:italic;font-size:22px;line-height:1.55;color:#4d4549}
+.quote span{font:700 70px/0.8 Georgia,serif;color:var(--rose);opacity:.35}
+.card{position:relative;justify-self:center;width:min(380px,100%)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border:12px solid #fff;box-shadow:0 20px 50px -20px #0004}
+.sig{font:400 64px/1 'Mrs Saint Delafield',cursive;color:var(--ink);position:absolute;left:-60px;bottom:-34px;transform:rotate(-6deg)}
+@media(max-width:860px){.intro .grid{grid-template-columns:minmax(0,1fr);gap:50px}.sig{left:0}}
+</style>
+<section class="sec intro" id="studio">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">When the rhythm starts, the noise of the day stops...</p>
+      <span class="bar"></span>
+      <h2 class="title">Music that starts in your hands</h2>
+      <div class="quote"><span aria-hidden="true">“</span><p>Daa Art House is a handpan and percussion academy with two studios north of Toronto. You sit in a circle, take a drum, and within the first class you are playing a real groove with everyone around you. Beginners are welcome, the instruments are here for you, and every term ends with music you can be proud of.</p></div>
+    </div>
+    <figure class="card" style="margin:0">
+      <img src="img/intro.jpg" alt="A student learning handpan with the teacher in the studio">
+      <span class="sig" aria-hidden="true">Daa Art</span>
+    </figure>
+  </div>
+</section>
+
+<style>
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.count{padding:10px 26px;border-right:1px solid var(--line)}
+.count:last-child{border-right:0}
+.count i{display:block;font-size:58px;line-height:78px;margin-bottom:14px;background:linear-gradient(180deg,var(--rose2),var(--plum));-webkit-background-clip:text;background-clip:text;color:transparent}
+.count b{display:block;font:700 40px/1 var(--head);color:var(--ink)}
+.count .bar{margin:14px auto}
+.count p{margin:0;font-size:18px;line-height:1.45}
+.count i{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.count:hover i{transform:translateY(-8px) scale(1.08)}
+@media(max-width:760px){.counts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.count:nth-child(2){border-right:0}}
+</style>
+<section class="sec" style="padding-bottom:40px">
+  <div class="wrap counts">
+    <div class="count"><i class="fa-solid fa-drum" aria-hidden="true"></i><b data-to="4">4</b><span class="bar"></span><p>Instruments taught: handpan, djembe, daf and darbuka.</p></div>
+    <div class="count"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><b data-to="2">2</b><span class="bar"></span><p>Studios, in Richmond Hill and at World on Yonge in Thornhill.</p></div>
+    <div class="count"><i class="fa-brands fa-instagram" aria-hidden="true"></i><b data-to="2000" data-suffix="+">2,000+</b><span class="bar"></span><p>People following the studio and its classes on Instagram.</p></div>
+    <div class="count"><i class="fa-solid fa-stairs" aria-hidden="true"></i><b>All</b><span class="bar"></span><p>Levels welcome, from first lesson to stage, plus kids classes and summer camp.</p></div>
+  </div>
+</section>
+
+<style>
+.feat .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:70px;align-items:center}
+.cut{position:relative;padding:40px 0 0 40px}
+.cut .geo{position:absolute;left:0;top:0;width:80%;height:88%}
+.cut img{position:relative;width:88%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;box-shadow:0 26px 60px -24px #0006}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;margin-top:34px}
+.feats .ib{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:color-mix(in srgb,var(--rose) 12%,#fff);color:var(--rose);font-size:25px;margin-bottom:14px;transition:all .3s}
+.feats>div:hover .ib{background:var(--rose);color:#fff;transform:rotate(-8deg) scale(1.08)}
+.cut .geo{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{50%{transform:translate(-8px,-10px)}}
+.cut img{transition:transform .5s}
+.cut:hover img{transform:translate(6px,6px)}
+.feats h4{font-size:19px;margin-bottom:6px}
+.feats p{margin:0;font-size:18px;line-height:1.45}
+@media(max-width:860px){.feat .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec feat" style="padding-top:60px">
+  <div class="wrap grid">
+    <div class="cut">
+      <svg class="geo" viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true" id="geo"></svg>
+      <img src="img/feature.jpg" alt="Darbuka lesson at Daa Art House" style="object-position:50% 55%">
+    </div>
+    <div>
+      <p class="kicker">We make you want to play... right now!</p>
+      <span class="bar"></span>
+      <h2 class="title">Learn rhythm from master players</h2>
+      <p>Our teachers play on stage and in the community, and they teach the way they learned: by ear, by feel, and in a circle with other people. You get clear technique, real rhythms from Persian, African and Middle Eastern traditions, and a lot of fun.</p>
+      <div class="feats">
+        <div><span class="ib"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span><h4>Master teachers</h4><p>Experienced players who perform and teach handpan and hand percussion every week.</p></div>
+        <div><span class="ib"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span><h4>Small group classes</h4><p>Play together in a circle, so you learn timing and listening from day one.</p></div>
+        <div><span class="ib"><i class="fa-solid fa-drum-steelpan" aria-hidden="true"></i></span><h4>Instruments provided</h4><p>Studio handpans and drums are ready in class, so you can start before buying one.</p></div>
+        <div><span class="ib"><i class="fa-solid fa-child-reaching" aria-hidden="true"></i></span><h4>Kids &amp; summer camp</h4><p>Rhythm classes for children and a summer camp full of drums, games and friends.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#2e0c1ecc)}
+.tile:hover img{transform:scale(1.1)}
+.tile::before{content:"";position:absolute;inset:0;z-index:1;background:#a3455ecc;opacity:0;transition:opacity .4s}
+.tile:hover::before{opacity:1}
+.tile h3{transition:transform .4s}
+.tile:hover h3{transform:translateY(-46px)}
+.tile em{position:absolute;left:50%;bottom:22px;z-index:2;transform:translate(-50%,30px);opacity:0;transition:all .4s;font:700 12px var(--body);font-style:normal;text-transform:uppercase;letter-spacing:.08em;color:var(--plum2);background:var(--gold);padding:9px 18px;white-space:nowrap}
+.tile:hover em{opacity:1;transform:translate(-50%,0)}
+.tile h3{position:absolute;left:0;right:0;bottom:18px;z-index:2;text-align:center;color:#fff;font-size:clamp(18px,1.8vw,26px);text-transform:uppercase}
+.tile span{display:block;font:400 13px var(--body);text-transform:none;opacity:.85}
+@media(max-width:900px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.tile:nth-child(n+4){aspect-ratio:3/2}.strip .tile:nth-child(4){grid-column:span 2}.strip .tile:nth-child(5){grid-column:span 1}}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .tile:nth-child(4){grid-column:auto}.strip .tile:nth-child(5){grid-column:1/-1}}
+</style>
+<section id="classes" aria-label="Classes">
+  <div class="strip">
+    <a class="tile" href="#plans"><img src="img/strip-handpan.jpg" alt="Hands playing a handpan" style="object-position:50% 70%"><h3>Handpan<span>Level 1 and 2</span></h3><em>Register <i class="fa-solid fa-arrow-right"></i></em></a>
+    <a class="tile" href="#plans"><img src="img/strip-djembe.jpg" alt="Two teachers playing a djembe duet in the studio" style="object-position:22% 50%"><h3>Djembe<span>Beginner and intermediate</span></h3><em>Register <i class="fa-solid fa-arrow-right"></i></em></a>
+    <a class="tile" href="#plans"><img src="img/strip-daf.jpg" alt="Students playing daf in a group class" style="object-position:72% 50%"><h3>Daf<span>Group classes</span></h3><em>Register <i class="fa-solid fa-arrow-right"></i></em></a>
+    <a class="tile" href="#plans"><img src="img/strip-darbuka.jpg" alt="Darbuka lesson with teacher and student" style="object-position:20% 50%"><h3>Darbuka<span>Group classes</span></h3><em>Register <i class="fa-solid fa-arrow-right"></i></em></a>
+    <a class="tile" href="#plans"><img src="img/strip-workshop.jpg" alt="A large group handpan class" style="object-position:50% 50%"><h3>Group classes<span>Handpan ensembles</span></h3><em>Register <i class="fa-solid fa-arrow-right"></i></em></a>
+  </div>
+</section>
+
+<style>
+.love .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.8fr);gap:44px;align-items:center}
+.frame{position:relative;padding:44px 36px}
+.frame::before{content:"";position:absolute;left:0;top:0;width:70%;height:100%;background:radial-gradient(circle,#ddd 2.5px,transparent 3px) 0 0/18px 18px;-webkit-mask:linear-gradient(#000 0 0) top/100% 18px no-repeat,linear-gradient(#000 0 0) bottom/100% 18px no-repeat,linear-gradient(#000 0 0) left/18px 100% no-repeat,linear-gradient(#000 0 0) right/18px 100% no-repeat;mask:linear-gradient(#000 0 0) top/100% 18px no-repeat,linear-gradient(#000 0 0) bottom/100% 18px no-repeat,linear-gradient(#000 0 0) left/18px 100% no-repeat,linear-gradient(#000 0 0) right/18px 100% no-repeat}
+.frame h2{font-size:28px;line-height:1.25;margin:10px 0 18px;position:relative}
+.frame p{position:relative}
+.ticks{list-style:none;padding:0;margin:18px 0 0}
+.ticks li{display:flex;gap:10px;align-items:baseline;padding:3px 0;color:var(--ink);font-style:italic}
+.ticks li::before{content:"\f061";font:900 13px "Font Awesome 6 Free";color:var(--rose)}
+.dotsimg{position:relative}
+.dotsimg::before{content:"";position:absolute;right:-20px;top:60px;width:85%;height:62%;background:radial-gradient(circle,var(--gold) 4px,transparent 4.5px) 0 0/20px 20px}
+.dotsimg img{position:relative;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;border-radius:200px 200px 0 0}
+@media(max-width:960px){.love .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dotsimg{grid-column:1/-1;max-width:360px;justify-self:center}}
+@media(max-width:640px){.love .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec love">
+  <div class="wrap grid">
+    <div class="frame">
+      <p class="kicker" style="font-size:13px;font-weight:600;font-family:var(--body);text-transform:uppercase;color:var(--mute)">Playing with your heart...</p>
+      <h2>You will love coming to our class...</h2>
+      <p>Most of our students arrive after a long day at work or school. They leave lighter, a little proud, and already humming the rhythm. That is what a good class feels like.</p>
+      <a class="btn2" href="#contact" style="margin-top:14px">Ask about classes</a>
+    </div>
+    <div>
+      <p>Each class runs for a full term, so you can build real skill week by week. Many students come back term after term and move from Level 1 to Level 2, or pick up a second drum.</p>
+      <ul class="ticks">
+        <li>Play like no one is listening</li>
+        <li>Practise like you have already won</li>
+        <li>Playing with your hands is one thing...</li>
+        <li>Playing with your heart is quite another.</li>
+      </ul>
+    </div>
+    <div class="dotsimg"><img src="img/love.jpg" alt="Handpan player outdoors in the fall"></div>
+  </div>
+</section>
+
+<style>
+.band{background:var(--gold);position:relative;overflow:hidden}
+.band .kicker,.band .title{position:relative}
+.band .bar{background:var(--plum)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:50px;text-align:center;position:relative}
+.team img{width:170px;height:170px;border-radius:50%;object-fit:cover;margin:0 auto 18px;border:6px solid #ffffff99}
+.team h4{font-size:21px}
+.team small{display:block;font:700 12px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--plum);margin:4px 0 0}
+.team .bar{margin:12px auto}
+.team p{margin:0 auto;max-width:28ch;color:#4b3a1a;font-size:18px;line-height:1.45}
+.band .moon{position:absolute;left:-90px;top:50%;width:340px;margin-top:-170px;opacity:.18;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.team img{transition:transform .4s,border-color .4s}
+.team>div:hover img{transform:scale(1.07);border-color:#fff}
+@media(max-width:760px){.team{grid-template-columns:minmax(0,1fr);gap:44px}.band .moon{display:none}}
+</style>
+<section class="sec band" id="programs">
+  <svg class="moon" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="40" fill="#4a1631"/><path d="M100 30a70 70 0 1 1 0 140" fill="none" stroke="#4a1631" stroke-width="12"/><path d="M100 10a90 90 0 1 1 0 180" fill="none" stroke="#4a1631" stroke-width="6"/></svg>
+  <div class="wrap center">
+    <p class="kicker">Something for every pair of hands</p>
+    <span class="bar"></span>
+    <h2 class="title">Programs at Daa Art House</h2>
+    <div class="team">
+      <div><img src="img/prog-handpan.jpg" alt="Handpan lesson" style="object-position:50% 45%"><h4>Handpan</h4><small>Melody &amp; meditation</small><span class="bar" style="background:var(--plum)"></span><p>Tone fields, grooves and full songs on the steel drum everyone stops to listen to.</p></div>
+      <div><img src="img/prog-perc.jpg" alt="Darbuka lesson" style="object-position:25% 50%"><h4>Djembe &amp; Darbuka</h4><small>Hand percussion</small><span class="bar" style="background:var(--plum)"></span><p>Bass, tone and slap, doum and tek, and the classic rhythms behind them.</p></div>
+      <div><img src="img/prog-daf.jpg" alt="Daf group class" style="object-position:28% 50%"><h4>Daf</h4><small>Persian frame drum</small><span class="bar" style="background:var(--plum)"></span><p>The ringing frame drum of Persian music, played together as one big group.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:50px}
+.post{position:relative;aspect-ratio:4/5;overflow:hidden;color:#fff}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.post:hover img{transform:scale(1.06)}
+.post::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#000c)}
+.post div{position:absolute;left:22px;right:22px;bottom:20px;z-index:1}
+.post time{font-size:17px}
+.post h4{color:#fff;font-size:20px;margin:4px 0 6px;font-weight:400}
+.post small{font-size:17px;opacity:.9}
+.post .play{position:absolute;left:50%;top:42%;z-index:1;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#ffffff26;border:2px solid #fff;display:grid;place-items:center;color:#fff;font-size:20px;transition:all .35s;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.post:hover .play{background:var(--gold);border-color:var(--gold);color:var(--plum2);transform:scale(1.12)}
+@media(max-width:860px){.posts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.post:last-child{display:none}}
+@media(max-width:560px){.posts{grid-template-columns:minmax(0,1fr)}.post:last-child{display:block}}
+</style>
+<section class="sec">
+  <div class="wrap center">
+    <p class="kicker">Fresh from the studio</p>
+    <span class="bar"></span>
+    <h2 class="title">Want to see more?</h2>
+    <div class="posts" style="text-align:left">
+      <a class="post" href="https://www.instagram.com/daaarthouse/"><img src="img/post-1.jpg" alt="Handpan class in the orange room" style="object-position:60% 50%"><span class="play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><div><time>12.9K views</time><h4>Handpan classes</h4><small>Watch on Instagram</small></div></a>
+      <a class="post" href="https://www.instagram.com/daaarthouse/"><img src="img/post-2.jpg" alt="Group photo of a handpan class with their instruments" style="object-position:50% 50%"><span class="play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><div><time>3,562 views</time><h4>Group handpan classes</h4><small>Watch on Instagram</small></div></a>
+      <a class="post" href="https://www.instagram.com/daaarthouse/"><img src="img/post-3.jpg" alt="Darbuka lesson in the studio" style="object-position:50% 50%"><span class="play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><div><time>4,787 views</time><h4>Darbuka lessons</h4><small>Watch on Instagram</small></div></a>
+    </div>
+    <a class="btn2" href="https://www.instagram.com/daaarthouse/" style="margin-top:44px">Follow @daaarthouse</a>
+  </div>
+</section>
+
+<style>
+.plans{position:relative;color:#fff;overflow:hidden}
+.plans>img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;z-index:0;will-change:transform}
+.plans::before{content:"";position:absolute;inset:0;background:#a3455ee0;z-index:1}
+.plans .wrap{position:relative;z-index:2}
+.plans .kicker,.plans .title{color:#fff}
+.plans .bar{background:#fff}
+.price{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:50px;background:#fff;color:var(--mute);text-align:left;box-shadow:0 30px 60px -30px #0007}
+.pc{padding:34px 30px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.pc:last-child{border-right:0}
+.pc{transition:transform .35s,box-shadow .35s;position:relative;background:#fff}
+.pc:hover{transform:translateY(-10px);box-shadow:0 26px 50px -22px #0009;z-index:1}
+.pc h5{margin:0;font:400 17px var(--head);text-transform:uppercase;color:var(--ink)}
+.pc .sub{font-size:17px}
+.pc .amt{font:700 34px var(--head);color:var(--ink);margin:10px 0 16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pc .amt small{font-size:15px;font-weight:400}
+.pc ul{list-style:none;padding:0;margin:0 0 26px;flex:1}
+.pc li{padding:4px 0;color:var(--ink);font-size:18px}
+.pc li::before{content:"\f00c";font:900 12px "Font Awesome 6 Free";color:var(--rose);margin-right:10px}
+.pc .btn2{text-align:center}
+.pc.hot{background:var(--plum);color:#e9d3db}
+.pc.hot h5,.pc.hot .amt,.pc.hot li{color:#fff}
+.pc.hot li::before{color:var(--gold)}
+.pc.hot .amt{border-color:#ffffff2a}
+.pc.hot .btn2{background:var(--gold);border-color:var(--gold);color:var(--plum2)}
+.pc.hot .btn2::after{border-color:var(--gold)}
+.note{margin-top:18px;font-size:17px;color:#ffe6ee}
+@media(max-width:960px){.price{grid-template-columns:repeat(2,minmax(0,1fr))}.pc:nth-child(2){border-right:0}.pc:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.price{grid-template-columns:minmax(0,1fr)}.pc{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="sec plans" id="plans">
+  <img src="img/plans-bg.jpg" alt="" aria-hidden="true">
+  <div class="wrap center">
+    <p class="kicker">We make you play. Want to?</p>
+    <span class="bar"></span>
+    <h2 class="title">Choose your class</h2>
+    <div class="price">
+      <div class="pc"><h5>Kids rhythm</h5><span class="sub">Ages 7 to 12, one term</span><div class="amt">$240 <small>/ term</small></div><ul><li>45 min weekly class</li><li>Drums provided</li><li>Rhythm games</li></ul><a class="btn2" href="#contact">Enroll now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      <div class="pc"><h5>Daf group</h5><span class="sub">All levels, one term</span><div class="amt">$260 <small>/ term</small></div><ul><li>75 min weekly class</li><li>Studio dafs</li><li>Group performance</li></ul><a class="btn2" href="#contact">Enroll now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      <div class="pc"><h5>Djembe or darbuka</h5><span class="sub">Beginner or intermediate</span><div class="amt">$280 <small>/ term</small></div><ul><li>60 min weekly class</li><li>Drums provided</li><li>Traditional rhythms</li><li>Small group</li></ul><a class="btn2" href="#contact">Enroll now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      <div class="pc hot"><h5>Handpan</h5><span class="sub">Level 1 or Level 2</span><div class="amt">$340 <small>/ term</small></div><ul><li>75 min weekly class</li><li>Studio handpans</li><li>Learn full songs</li><li>Rental for home practice</li></ul><a class="btn2" href="#contact">Enroll now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+    <p class="note">Sample prices for this design. Final fees and schedules come from the studio.</p>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--plum);color:#e6cfd8;padding:80px 0 0;font-size:18px}
+.fg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+.foot h3{color:#fff;font-size:20px;margin-bottom:6px}
+.foot .bar{background:var(--gold);width:40px;margin:10px 0 20px}
+.foot img{width:90px;height:90px;border-radius:50%;margin-bottom:16px}
+.foot p{margin:0 0 10px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{display:flex;gap:12px;padding:6px 0}
+.foot li i{flex:none;width:18px;text-align:center;font-size:16px;margin-top:6px;color:var(--gold)}
+.soc{display:flex;gap:10px;margin-top:16px}
+.soc a{width:40px;height:40px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}
+.soc a:hover{background:var(--gold)}
+.soc i{font-size:17px;color:#fff}
+.copy{border-top:1px solid #ffffff22;margin-top:60px;padding:22px 0;text-align:center;color:#d4b6c2;font-size:17px}
+.foot a:hover{color:#fff}
+@media(max-width:860px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot" id="contact">
+  <div class="wrap fg">
+    <div>
+      <img src="img/logo.jpg" alt="Daa Art logo">
+      <p>Daa Art House is a specialized handpan and percussion academy. Group classes in handpan, djembe, daf and darbuka for adults and kids, plus workshops, performances and a summer camp.</p>
+      <p style="color:#fff;font-weight:600">Stay connected</p>
+      <div class="soc"><a href="https://www.instagram.com/daaarthouse/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.daaart.com" aria-label="Website"><i class="fa-solid fa-globe"></i></a></div>
+    </div>
+    <div>
+      <h3>Our studios</h3><span class="bar"></span>
+      <ul>
+        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><b style="color:#fff">Branch 1, Richmond Hill</b><br>Major Mackenzie Dr &amp; Bayview Ave</span></li>
+        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><b style="color:#fff">Branch 2, World on Yonge</b><br>7191 Yonge Street, Thornhill</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact us</h3><span class="bar"></span>
+      <ul>
+        <li><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Message us on Instagram<br><a href="https://www.instagram.com/daaarthouse/">@daaarthouse</a></span></li>
+        <li><i class="fa-solid fa-globe" aria-hidden="true"></i><span><a href="https://www.daaart.com">www.daaart.com</a></span></li>
+      </ul>
+      <a class="btn2" href="#plans" style="margin-top:18px;background:var(--gold);border-color:var(--gold);color:var(--plum2)">Register for a class</a>
+    </div>
+  </div>
+  <div class="copy wrap">© 2026 Daa Art House. Dream. Art. Achieve!</div>
+</footer>
+
+<style>
+.totop{position:fixed;right:22px;bottom:22px;z-index:45;width:68px;height:68px;border:0;border-radius:50%;background:var(--plum);cursor:pointer;padding:0;display:grid;place-items:center;box-shadow:0 12px 30px -10px #000a;opacity:0;visibility:hidden;transform:translateY(24px) scale(.8);transition:opacity .35s,transform .35s,visibility .35s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.totop .ring circle{fill:none;stroke-width:3}
+.totop .pan{width:42px;height:42px;transition:transform .3s}
+.totop:hover .pan{animation:tap .5s ease}
+.totop::before,.totop::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);opacity:0}
+.totop:hover::before{animation:wave 1.2s ease-out infinite}
+.totop:hover::after{animation:wave 1.2s .4s ease-out infinite}
+.totop .tip{position:absolute;right:78px;top:50%;transform:translateY(-50%) translateX(8px);background:var(--plum2);color:#fff;font:600 12px var(--body);padding:7px 12px;white-space:nowrap;opacity:0;pointer-events:none;transition:all .25s}
+.totop:hover .tip{opacity:1;transform:translateY(-50%)}
+@keyframes tap{30%{transform:translateY(4px) scale(.94)}60%{transform:translateY(-5px)}}
+@keyframes wave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@media(max-width:560px){.totop{width:58px;height:58px;right:14px;bottom:14px}.totop .pan{width:36px;height:36px}.totop .tip{display:none}}
+</style>
+<style>
+.snd{position:fixed;left:22px;bottom:22px;z-index:45;display:flex;align-items:center;gap:12px;height:58px;padding:0 22px 0 8px;border:0;border-radius:40px;background:var(--plum);color:#fff;font:700 13px var(--body);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;box-shadow:0 12px 30px -10px #000a;transition:background .25s,padding .3s}
+.snd:hover{background:var(--rose)}
+.snd .disc{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--plum2);display:grid;place-items:center;font-size:16px;flex:none}
+.snd .eq{display:none;align-items:flex-end;gap:3px;height:18px}
+.snd .eq i{width:3px;height:100%;background:var(--plum2);transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.snd .eq i:nth-child(2){animation-delay:-.4s}.snd .eq i:nth-child(3){animation-delay:-.7s}.snd .eq i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.snd.on .eq{display:flex}.snd.on .disc>.fa-play{display:none}
+.snd.on .disc{animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{box-shadow:0 0 0 8px #e2ae4540}}
+@media(max-width:560px){.snd{left:14px;bottom:14px;height:52px;padding:0 6px}.snd .lbl{display:none}.snd .disc{width:40px;height:40px}}
+</style>
+<button class="snd" id="snd" aria-pressed="false" aria-label="Play handpan music">
+  <span class="disc"><i class="fa-solid fa-play" aria-hidden="true"></i><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+  <span class="lbl" id="sndLbl">Play music</span>
+</button>
+
+<button class="totop" id="totop" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" stroke="#ffffff22"/><circle id="prog" cx="34" cy="34" r="32" stroke="#e2ae45" stroke-linecap="round" stroke-dasharray="201.1" stroke-dashoffset="201.1"/></svg>
+  <svg class="pan" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d488"/><stop offset="1" stop-color="#c98a2e"/></linearGradient></defs><path d="M32 6l7 9H25z" fill="#fff"/><path d="M4 42c0-11 12.5-19 28-19s28 8 28 19c0 2-1 3.6-2.6 5H6.6C5 45.6 4 44 4 42z" fill="url(#pg)"/><path d="M6.6 47c5 5 14.5 8 25.400 8s20.400-3 25.400-8z" fill="#a8742a"/><ellipse cx="32" cy="29.5" rx="6" ry="2.6" fill="#7a4f16"/><g fill="#a8742a"><ellipse cx="17" cy="37" rx="5" ry="2.2"/><ellipse cx="47" cy="37" rx="5" ry="2.2"/><ellipse cx="32" cy="41.5" rx="5" ry="2.2"/></g></svg>
+  <span class="tip">Back to top</span>
+</button>
+
+<style>
+/* ===== Elegance pass: serif headings, gold as accent only, fewer effects, more air ===== */
+:root{--head:'Cormorant Garamond','Cormorant',Garamond,Georgia,serif;--sub:'Cormorant Garamond','Cormorant',Garamond,Georgia,serif;--cream:#faf5ee;--hair:#e8dccb}
+h1,h2,h3,h4{font-weight:600;letter-spacing:0}
+.sec{padding:130px 0}
+p{max-width:62ch}
+.center p{margin-inline:auto}
+.kicker{font:italic 500 23px/1.3 var(--head);color:var(--rose)}
+.title{font-size:clamp(34px,4.2vw,52px);line-height:1.1;text-transform:none;font-weight:600;color:var(--plum)}
+.bar{width:70px;height:1px;background:var(--gold);margin:18px 0 22px}
+.bar::after{color:var(--gold);top:-7px}
+.btn2{padding:14px 34px;font:500 12px var(--body);letter-spacing:.16em;border:1px solid var(--plum);background:transparent;transition:background .25s,color .25s}
+.btn2::after{content:none}
+.btn2:hover{background:var(--plum);color:#fff}
+/* header */
+.nav a{font:600 15px var(--head);letter-spacing:.11em;white-space:nowrap}
+.nav{gap:24px}
+.cap p{max-width:none}
+.pc .amt,.count b,.post time,.pc li{font-variant-numeric:lining-nums}
+.intro .title{font-size:clamp(34px,4.2vw,52px)}
+.nav .reg{font:600 11px var(--body);letter-spacing:.16em;padding:11px 20px}
+.brand b{font:600 21px var(--head);letter-spacing:.12em}
+/* hero */
+.cap p{font-weight:600;letter-spacing:.34em}
+.cap a{font:600 13px var(--body);letter-spacing:.16em;padding:18px 40px}
+/* ticker */
+.mq{padding:12px 0}
+.mq div{animation-duration:70s}
+.mq span{font-size:clamp(22px,2.4vw,32px)}
+.mq svg{width:20px;height:20px}
+/* intro */
+.intro .kicker{font:500 12px var(--body);font-style:normal;letter-spacing:.2em;color:var(--rose)}
+.card img{border:10px solid #fff;box-shadow:0 30px 60px -34px #0005}
+/* counters */
+.count i{font-size:28px;line-height:82px;width:84px;height:84px;margin:0 auto 20px;border:1px solid var(--gold);border-radius:50%;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--rose)}
+.count:hover i{transform:none}
+.count b{font:600 54px/1 var(--head);color:var(--plum)}
+.count .bar{margin:14px auto;width:40px;transform:none}
+.count{border-right:1px solid var(--hair)}
+/* feature */
+.cut .geo{display:none}
+.cut::before{content:"";position:absolute;left:0;top:0;width:80%;height:88%;border:1px solid var(--gold)}
+.cut img{box-shadow:0 30px 60px -34px #0006}
+.cut:hover img{transform:none}
+.feats h4{font-size:24px}
+.feats .ib{background:none;border:1px solid var(--gold);font-size:21px}
+.feats>div:hover .ib{background:var(--rose);border-color:var(--rose);color:#fff;transform:none}
+/* class strip */
+.tile::after{background:linear-gradient(transparent 45%,#14090fd9)}
+.tile::before{background:#14090f59}
+.tile h3{font:600 clamp(17px,1.7vw,24px)/1.2 var(--head);letter-spacing:.14em;bottom:22px}
+.tile span{font:italic 500 17px var(--head);letter-spacing:0;margin-top:2px}
+.tile:hover h3{transform:translateY(-34px)}
+.tile em{background:none;color:var(--gold2);padding:0 0 5px;border-bottom:1px solid var(--gold);font:500 11px var(--body);letter-spacing:.2em;bottom:24px}
+/* love */
+.frame{padding:6px 0 6px 34px;border-left:1px solid var(--gold)}
+.frame::before{content:none}
+.frame h2{font-size:34px;line-height:1.15;color:var(--plum)}
+.dotsimg::before{left:-14px;right:14px;top:-14px;bottom:14px;width:auto;height:auto;background:none;border:1px solid var(--gold);border-radius:220px 220px 0 0}
+/* programs: cream instead of solid gold */
+.band{background:var(--cream)}
+.band .bar{background:var(--gold)}
+.band .bar::after{color:var(--gold)}
+.band .moon{animation:none;opacity:.07}
+.band .notes{color:var(--rose)}
+.plans .notes{color:var(--rose);z-index:1}
+.team img{width:180px;height:180px;border:1px solid var(--gold);padding:7px;background:#fff}
+.team>div:hover img{transform:none;border-color:var(--rose)}
+.team h4{font-size:28px}
+.team small{font:500 11px var(--body);letter-spacing:.2em;color:var(--rose);margin-top:6px}
+.team .bar{width:36px}
+.team p{color:#5a5357}
+/* posts */
+.post h4{font-size:26px;font-weight:600}
+.post .play{width:60px;height:60px;margin:-30px 0 0 -30px;border-width:1px;font-size:16px}
+/* pricing: calm cream, no photo */
+.plans{background:var(--cream);color:inherit}
+.plans>img,.plans::before{display:none}
+.plans .kicker{color:var(--rose)}.plans .title{color:var(--plum)}
+.plans .bar{background:var(--gold)}.plans .bar::after{color:var(--gold)}
+.price{box-shadow:0 30px 70px -50px #4a163166;border:1px solid var(--hair)}
+.pc{border-right:1px solid var(--hair);padding:40px 32px}
+.pc h5{font:600 11px var(--body);letter-spacing:.2em;color:var(--rose)}
+.pc .sub{font-style:italic}
+.pc .amt{font:600 46px/1.1 var(--head);color:var(--plum);border-bottom:1px solid var(--hair);margin:14px 0 18px;padding-bottom:22px}
+.pc .amt small{font:italic 500 18px var(--head)}
+.pc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px #4a163155}
+.pc.hot h5{color:var(--gold2)}.pc.hot .amt{color:#fff;border-color:#ffffff2a}
+.pc.hot .btn2{border-color:var(--gold);background:var(--gold);color:var(--plum2)}
+.pc.hot .btn2:hover{background:#fff;border-color:#fff}
+.note{color:var(--mute);font-style:italic}
+/* footer */
+.foot h3{font-size:25px}
+.foot .bar{background:var(--gold)}
+.foot .btn2{border-color:var(--gold)}
+.notes .staff{opacity:.13;stroke:var(--gold);stroke-width:1}
+@media(max-width:960px){.sec{padding:90px 0}.nav a{letter-spacing:.1em}}
+@media(max-width:760px){.count:nth-child(2){border-right:0}}
+</style>
+
+<script>
+{
+const slides = [...document.querySelectorAll('.slide')], dots = document.getElementById('dots');
+let i = 0, timer = null;
+dots.innerHTML = slides.map((s, n) => '<button aria-label="Slide ' + (n + 1) + '"' + (n ? '' : ' aria-current="true"') + '></button>').join('');
+const go = n => {
+  i = (n + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle('on', k === i));
+  dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+};
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, bar = document.getElementById('timer');
+const auto = () => { clearInterval(timer); if (calm) return; bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); timer = setInterval(() => { go(i + 1); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }, 6500); };
+const hero = document.querySelector('.hero'); let sx = null;
+hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
+hero.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { go(i + (dx < 0 ? 1 : -1)); auto(); } });
+document.addEventListener('keydown', e => { if (scrollY > innerHeight * .6) return; if (e.key === 'ArrowRight') { go(i + 1); auto(); } if (e.key === 'ArrowLeft') { go(i - 1); auto(); } });
+dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { go([...dots.children].indexOf(b)); auto(); } });
+document.querySelector('.prev').addEventListener('click', () => { go(i - 1); auto(); });
+document.querySelector('.next').addEventListener('click', () => { go(i + 1); auto(); });
+auto();
+
+const burger = document.getElementById('burger'), nav = document.getElementById('nav');
+burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
+
+// geometric triangle card behind the feature photo (the theme's mosaic, in brand colours)
+const geo = document.getElementById('geo'), C = ['#4a1631','#6b2042','#a3455e','#c04f70','#e2ae45','#f6d488'];
+let s = 7, out = '';
+const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+for (let y = 0; y < 440; y += 40) for (let x = 0; x < 400; x += 40) {
+  const fade = (x / 400) * 0.8 + (y / 440) * 0.6, c1 = C[Math.min(5, Math.floor(fade * 4 + rnd()))], c2 = C[Math.min(5, Math.floor(fade * 4 + rnd() * 1.5))];
+  out += '<path d="M' + x + ' ' + y + 'h40v40z" fill="' + c1 + '"/><path d="M' + x + ' ' + y + 'v40h40z" fill="' + c2 + '"/>';
+}
+geo.innerHTML = out;
+
+// marquee
+const moonIc = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="#e2ae45"/><path d="M12 3a9 9 0 1 1 0 18" fill="none" stroke="#e2ae45" stroke-width="2.2"/></svg>';
+const noteIc = '<svg viewBox="0 0 24 24"><path fill="#e2ae45" d="M9 3.5v11.2A3.6 3.6 0 1 0 11 18V8.2l8-2v6.5A3.6 3.6 0 1 0 21 16V1z"/></svg>';
+const words = ['Handpan','Djembe','Daf','Darbuka','Kids rhythm','Workshops'].map((w, k) => '<span>' + w + '</span>' + (k % 2 ? moonIc : noteIc)).join('');
+document.getElementById('mq').innerHTML = '<div>' + words + '</div><div>' + words + '</div><div>' + words + '</div>';
+
+// faded music notes floating behind the sections
+{
+  const SHAPES = [
+    '<svg viewBox="0 0 40 64"><ellipse cx="13" cy="52" rx="12" ry="9" transform="rotate(-20 13 52)"/><rect x="22" y="4" width="3.4" height="48"/><path d="M25 4c2 12 14 13 12 28-2-9-8-11-12-12z"/></svg>',
+    '<svg viewBox="0 0 64 64"><ellipse cx="13" cy="52" rx="11" ry="8" transform="rotate(-20 13 52)"/><ellipse cx="47" cy="44" rx="11" ry="8" transform="rotate(-20 47 44)"/><rect x="21" y="12" width="3.2" height="40"/><rect x="55" y="4" width="3.2" height="40"/><path d="M21 12 58.2 4v9L21 21z"/></svg>',
+    '<svg viewBox="0 0 30 64"><ellipse cx="13" cy="52" rx="12" ry="9" transform="rotate(-20 13 52)"/><rect x="22" y="4" width="3.4" height="48"/></svg>',
+    '<svg viewBox="0 0 64 64"><ellipse cx="13" cy="54" rx="10" ry="7.5" transform="rotate(-20 13 54)"/><ellipse cx="47" cy="48" rx="10" ry="7.5" transform="rotate(-20 47 48)"/><rect x="20" y="12" width="3" height="42"/><rect x="54" y="6" width="3" height="42"/><path d="M20 12 57 6v6L20 18zM20 22l37-6v6l-37 6z"/></svg>'
+  ];
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const targets = [['.intro', 7], [document.querySelector('.counts').closest('section'), 5, true], ['.feat', 7], ['.love', 7], ['.band', 7], [document.querySelector('.posts').closest('section'), 7], ['.plans', 8], ['.foot', 8]];
+  targets.forEach(([t, n, staff]) => {
+    const sec = typeof t === 'string' ? document.querySelector(t) : t; if (!sec) return;
+    sec.classList.add('hasnotes');
+    let h = staff ? '<svg class="staff" viewBox="0 0 1440 150" preserveAspectRatio="none">' + [0,1,2,3,4].map(k => '<path d="M0 ' + (30 + k * 18) + 'C240 ' + (k * 18 - 20) + ' 480 ' + (90 + k * 18) + ' 720 ' + (40 + k * 18) + 'S1200 ' + (k * 18) + ' 1440 ' + (50 + k * 18) + '"/>').join('') + '</svg>' : '';
+    for (let k = 0; k < n; k++) {
+      const size = 40 + rnd() * 120, edge = [rnd() * 14, 78 + rnd() * 18, 22 + rnd() * 22, 52 + rnd() * 22][k % 4], top = 4 + (k + rnd() * .7) * (86 / n);
+      h += SHAPES[Math.floor(rnd() * SHAPES.length)].replace('<svg ', '<svg style="left:' + edge.toFixed(1) + '%;top:' + top.toFixed(1) + '%;width:' + size.toFixed(0) + 'px;height:' + size.toFixed(0) + 'px;opacity:' + (.05 + rnd() * .04).toFixed(3) + ';--r:' + (rnd() * 40 - 20).toFixed(0) + 'deg;--t:' + (7 + rnd() * 6).toFixed(1) + 's" ');
+    }
+    const layer = document.createElement('div'); layer.className = 'notes'; layer.setAttribute('aria-hidden', 'true'); layer.innerHTML = h; sec.prepend(layer);
+  });
+}
+
+// sticky header, scroll progress on the handpan button, parallax
+const hdr = document.querySelector('.hdr'), totop = document.getElementById('totop'), prog = document.getElementById('prog'), pbg = document.querySelector('.plans>img'), plans = document.getElementById('plans');
+let tick = false;
+const onScroll = () => { tick = false;
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  hdr.classList.toggle('stuck', y > 60);
+  totop.classList.toggle('show', y > 500);
+  prog.style.strokeDashoffset = (201.1 * (1 - (max > 0 ? Math.min(1, y / max) : 0))).toFixed(1);
+  if (!calm) { const r = plans.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) pbg.style.transform = 'translateY(' + ((r.top + r.height / 2 - innerHeight / 2) * -0.12).toFixed(1) + 'px)'; }
+};
+addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive:true});
+onScroll();
+totop.addEventListener('click', () => scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}));
+
+// highlight the menu item of the section in view
+const links = [...nav.querySelectorAll('a:not(.reg)')], secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x => spy.observe(x));
+
+// reveal blocks as they scroll into view
+if (!calm && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const groups = ['.intro .grid>*','.count','.feat .grid>*','.feats>div','.tile','.love .grid>*','.team>div','.post','.pc','.fg>div','.center>.kicker','.center>.title'];
+  const rv = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; rv.unobserve(en.target); en.target.classList.add('in'); setTimeout(() => { en.target.classList.remove('rv','in'); en.target.style.removeProperty('--d'); }, 1800); }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (el.classList.contains('rv')) return; el.classList.add('rv'); el.style.setProperty('--d', ([...el.parentNode.children].indexOf(el) % 5 * .12) + 's'); rv.observe(el); }));
+}
+
+// count-up on the counters when they scroll into view
+const counters = document.querySelectorAll('[data-to]');
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return; io.unobserve(en.target);
+  const el = en.target, to = +el.dataset.to, suf = el.dataset.suffix || '', t0 = performance.now();
+  const step = t => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - (1 - p) ** 3)).toLocaleString('en-CA') + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), {threshold: .6});
+counters.forEach(c => io.observe(c));
+}
+
+// ---------- background music ----------
+// Plays MUSIC_FILE if you set one (e.g. 'audio/daa-art.mp3'); otherwise a soft handpan
+// pattern in D Kurd is generated in the browser. Browsers only allow sound after a click.
+const MUSIC_FILE = '';
+{
+  const btn = document.getElementById('snd'), lbl = document.getElementById('sndLbl');
+  let ctx = null, master = null, on = false, loop = null, step = 0, nextT = 0, bar = 0, tag = null;
+  const SCALE = [146.83, 220, 233.08, 261.63, 293.66, 329.63, 349.23, 392, 440];   // D3 ding, then A3 Bb3 C4 D4 E4 F4 G4 A4
+  const PATTERNS = [
+    [0,-1,4,-1,2,5,-1,4, 1,-1,6,4,-1,3,5,-1],
+    [0,-1,5,7,-1,4,2,-1, 1,-1,4,6,-1,5,3,-1],
+    [0,-1,8,-1,6,4,-1,5, 2,-1,4,-1,7,5,4,-1],
+    [0,-1,3,4,-1,6,-1,4, 1,-1,5,-1,4,2,1,-1]
+  ];
+  const note = (f, t, vel) => {
+    const g = ctx.createGain(); g.connect(master);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .006); g.gain.exponentialRampToValueAtTime(.0008, t + 2.6);
+    [[1, 1, 2.6], [2, .42, 1.5], [3, .2, .9], [4.02, .05, .3]].forEach(([m, a, d]) => {
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f * m; og.gain.setValueAtTime(a, t); og.gain.exponentialRampToValueAtTime(.0008, t + d);
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + d + .05);
+    });
+  };
+  const build = () => {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0;
+    const out = ctx.createGain(); out.gain.value = .55; out.connect(ctx.destination);
+    master.connect(out);
+    [[.23, .34], [.37, .28]].forEach(([time, fb]) => {   // two feedback delays as a light room echo
+      const d = ctx.createDelay(1), f = ctx.createGain(), lp = ctx.createBiquadFilter();
+      d.delayTime.value = time; f.gain.value = fb; lp.type = 'lowpass'; lp.frequency.value = 2200;
+      master.connect(d); d.connect(lp); lp.connect(f); f.connect(d); lp.connect(out);
+    });
+  };
+  const schedule = () => {
+    const sixteenth = 60 / 92 / 4;
+    while (nextT < ctx.currentTime + .25) {
+      const p = PATTERNS[[0, 0, 1, 0, 2, 2, 3, 1][bar % 8]], n = p[step];
+      if (n >= 0) note(SCALE[n], nextT + (step % 2 ? .012 : 0), n === 0 ? .30 : .16 + Math.random() * .08);
+      nextT += sixteenth; step = (step + 1) % 16; if (!step) bar++;
+    }
+  };
+  const start = async () => {
+    if (MUSIC_FILE) { if (!tag) { tag = new Audio(MUSIC_FILE); tag.loop = true; tag.volume = .6; } await tag.play(); return; }
+    if (!ctx) build();
+    await ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(1, ctx.currentTime, .4);
+    step = 0; nextT = ctx.currentTime + .08; loop = setInterval(schedule, 60); schedule();
+  };
+  const stop = () => {
+    if (tag) tag.pause();
+    if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, .25); }
+    clearInterval(loop);
+  };
+  btn.addEventListener('click', async () => {
+    try { if (on) stop(); else await start(); on = !on; } catch (e) { on = false; lbl.textContent = 'Sound blocked'; return; }
+    btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on));
+    clearInterval(btn._rise);
+    if (on && !matchMedia('(prefers-reduced-motion: reduce)').matches) btn._rise = setInterval(() => {
+      const n = document.createElement('i'); n.className = 'riser fa-solid ' + (Math.random() < .5 ? 'fa-music' : 'fa-itunes-note');
+      n.style.fontSize = (14 + Math.random() * 14) + 'px'; n.style.setProperty('--dx', (Math.random() * 90 - 10) + 'px'); n.style.setProperty('--rr', (Math.random() * 60 - 30) + 'deg');
+      document.body.appendChild(n); setTimeout(() => n.remove(), 3300);
+    }, 800);
+    lbl.textContent = on ? 'Music on' : 'Play music'; btn.setAttribute('aria-label', on ? 'Pause music' : 'Play handpan music');
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && on) btn.click(); });
+}
+</script>
+</body>
+</html>
