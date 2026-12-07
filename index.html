@@ -138,7 +138,42 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
 </section>
 
 <style>
-.mq{background:var(--plum);overflow:hidden;padding:16px 0;white-space:nowrap}
+.start{position:relative;z-index:8;margin-top:-92px;padding:0 20px}
+.scard{max-width:1180px;margin:0 auto;background:#fff;border-radius:26px;box-shadow:0 30px 70px -34px #2e0c1e66;border:1px solid var(--hair);padding:42px 46px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:40px;align-items:center}
+.scard .lbl{display:flex;align-items:center;gap:8px;font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--plum);margin:0 0 12px}
+.scard .lbl i{color:var(--gold);font-size:13px}
+.scard h2{font:500 clamp(34px,3.6vw,48px)/1.04 var(--head);color:var(--plum);margin:0 0 18px}
+.scard .ask{font:500 17px var(--text);color:var(--plum);border-bottom:1px solid var(--plum);padding-bottom:2px}
+.scard .ask:hover{color:var(--rose);border-color:var(--rose)}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.picks a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:76px;padding:0 20px;border:1px solid var(--hair);border-radius:14px;font:500 20px var(--head);color:var(--ink);transition:border-color .25s,background .25s,transform .25s}
+.picks a i{font-size:12px;color:var(--rose);transition:transform .25s}
+.picks a:hover{border-color:var(--gold);background:var(--cream);transform:translateY(-2px)}
+.picks a:hover i{transform:translateX(4px)}
+.hero .dots{bottom:118px}.hero .timer{bottom:92px}
+@media(max-width:900px){.scard{grid-template-columns:minmax(0,1fr);padding:30px 24px;gap:22px}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.start{margin-top:-48px;padding:0 12px}.picks a{min-height:60px;font-size:18px;padding:0 14px}.hero .dots{bottom:70px}.hero .timer{bottom:48px}}
+</style>
+<div class="start">
+  <div class="scard">
+    <div>
+      <p class="lbl"><i class="fa-solid fa-music" aria-hidden="true"></i>Start here</p>
+      <h2>What would you like to play?</h2>
+      <a class="ask" href="https://www.instagram.com/daaarthouse/">Not sure yet? Ask us on Instagram</a>
+    </div>
+    <div class="picks">
+      <a href="#plans">Handpan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a href="#plans">Djembe <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a href="#plans">Daf <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a href="#plans">Darbuka <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a href="#plans">Kids rhythm <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a href="#classes">Group classes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</div>
+
+<style>
+.mq{background:var(--plum);overflow:hidden;padding:16px 0;white-space:nowrap;margin-top:70px}
 .mq div{display:inline-flex;align-items:center;gap:40px;padding-right:40px;animation:mq 32s linear infinite}
 .mq:hover div{animation-play-state:paused}
 .mq span{font:400 clamp(26px,3vw,40px)/1.3 'Kaushan Script',cursive;color:#fff}
@@ -147,6 +182,29 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
 @keyframes mq{to{transform:translateX(-100%)}}
 </style>
 <div class="mq" aria-hidden="true" id="mq"></div>
+
+<style>
+.stmt .grid{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:40px;align-items:start}
+.stmt .lbl{display:flex;align-items:center;gap:8px;font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--plum);margin-top:16px}
+.stmt .lbl i{color:var(--gold)}
+.lit{font:500 clamp(30px,3.5vw,50px)/1.22 var(--head);color:var(--plum);margin:0;max-width:none}
+.lit .w{color:#e3d9dc;transition:color .35s}
+.lit .w.on{color:var(--plum)}
+.lit .w.hot{color:var(--rose);font-style:italic}
+.jump{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:40px}
+.jump a{font:500 13px var(--body);letter-spacing:.04em;color:var(--plum);border-bottom:1px solid var(--plum);padding-bottom:3px}
+.jump a:hover{color:var(--rose);border-color:var(--rose)}
+@media(max-width:760px){.stmt .grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<section class="sec stmt" style="padding-bottom:40px">
+  <div class="wrap grid">
+    <p class="lbl"><i class="fa-solid fa-music" aria-hidden="true"></i>About Daa Art</p>
+    <div>
+      <p class="lit" id="lit">Daa Art House is a handpan and percussion academy with two studios north of Toronto. You sit in a circle, take a drum, and by the end of your first class you are playing a real groove with everyone around you.</p>
+      <div class="jump"><a href="#studio">Our studio</a><a href="#classes">Classes</a><a href="#programs">Programs</a><a href="#plans">Plans</a><a href="https://www.instagram.com/daaarthouse/">Instagram</a></div>
+    </div>
+  </div>
+</section>
 
 <style>
 .intro{background:var(--soft)}
@@ -167,8 +225,8 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
     <div>
       <p class="kicker">When the rhythm starts, the noise of the day stops...</p>
       <span class="bar"></span>
-      <h2 class="title">Music that starts in your hands</h2>
-      <div class="quote"><span aria-hidden="true">“</span><p>Daa Art House is a handpan and percussion academy with two studios north of Toronto. You sit in a circle, take a drum, and within the first class you are playing a real groove with everyone around you. Beginners are welcome, the instruments are here for you, and every term ends with music you can be proud of.</p></div>
+      <h2 class="title two"><span>Music that starts</span><em>in your hands</em></h2>
+      <div class="quote"><span aria-hidden="true">“</span><p>Beginners are welcome and the instruments are here for you. Classes run for a full term, so you build real skill week by week, and every term ends with music you can be proud of. Many students stay for term after term, moving up a level or picking up a second drum.</p></div>
     </div>
     <figure class="card" style="margin:0">
       <img src="img/intro.jpg" alt="A student learning handpan with the teacher in the studio">
@@ -224,7 +282,7 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
     <div>
       <p class="kicker">We make you want to play... right now!</p>
       <span class="bar"></span>
-      <h2 class="title">Learn rhythm from master players</h2>
+      <h2 class="title two"><span>Learn rhythm</span><em>from master players</em></h2>
       <p>Our teachers play on stage and in the community, and they teach the way they learned: by ear, by feel, and in a circle with other people. You get clear technique, real rhythms from Persian, African and Middle Eastern traditions, and a lot of fun.</p>
       <div class="feats">
         <div><span class="ib"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span><h4>Master teachers</h4><p>Experienced players who perform and teach handpan and hand percussion every week.</p></div>
@@ -320,11 +378,17 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
   <div class="wrap center">
     <p class="kicker">Something for every pair of hands</p>
     <span class="bar"></span>
-    <h2 class="title">Programs at Daa Art House</h2>
-    <div class="team">
-      <div><img src="img/prog-handpan.jpg" alt="Handpan lesson" style="object-position:50% 45%"><h4>Handpan</h4><small>Melody &amp; meditation</small><span class="bar" style="background:var(--plum)"></span><p>Tone fields, grooves and full songs on the steel drum everyone stops to listen to.</p></div>
-      <div><img src="img/prog-perc.jpg" alt="Darbuka lesson" style="object-position:25% 50%"><h4>Djembe &amp; Darbuka</h4><small>Hand percussion</small><span class="bar" style="background:var(--plum)"></span><p>Bass, tone and slap, doum and tek, and the classic rhythms behind them.</p></div>
-      <div><img src="img/prog-daf.jpg" alt="Daf group class" style="object-position:28% 50%"><h4>Daf</h4><small>Persian frame drum</small><span class="bar" style="background:var(--plum)"></span><p>The ringing frame drum of Persian music, played together as one big group.</p></div>
+    <h2 class="title two"><span>Three ways</span><em>to start playing</em></h2>
+    <div class="stack" id="stack">
+      <article class="sc"><span class="big" aria-hidden="true">Handpan</span><span class="par">(Melody &amp; meditation)</span>
+        <div class="sc-t"><p class="tag">Level 1 and Level 2</p><h3>Handpan</h3><p>Tone fields, grooves and full songs on the steel drum everyone stops to listen to. Studio handpans are ready in class, and you can rent one for home practice.</p><a class="more" href="#plans">See handpan classes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <figure class="sc-i"><img src="img/prog-handpan.jpg" alt="Handpan lesson in the studio" style="object-position:50% 45%"><span class="badge" aria-hidden="true"><i class="fa-solid fa-music"></i></span></figure></article>
+      <article class="sc"><span class="big" aria-hidden="true">Percussion</span><span class="par">(Hand drums)</span>
+        <div class="sc-t"><p class="tag">Djembe &amp; Darbuka</p><h3>Hand percussion</h3><p>Bass, tone and slap on the djembe, doum and tek on the darbuka, and the classic rhythms behind them. Small groups, so the teacher hears every pair of hands.</p><a class="more" href="#plans">See percussion classes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <figure class="sc-i"><img src="img/prog-perc.jpg" alt="Darbuka lesson with teacher and student" style="object-position:25% 50%"><span class="badge" aria-hidden="true"><i class="fa-solid fa-drum"></i></span></figure></article>
+      <article class="sc"><span class="big" aria-hidden="true">Daf</span><span class="par">(Persian frame drum)</span>
+        <div class="sc-t"><p class="tag">All levels</p><h3>Daf</h3><p>The ringing frame drum of Persian music. Classic rhythms, finger rolls and the shimmer of the rings, played together as one big group.</p><a class="more" href="#plans">See daf classes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <figure class="sc-i"><img src="img/prog-daf.jpg" alt="Daf group class" style="object-position:28% 50%"><span class="badge" aria-hidden="true"><i class="fa-solid fa-circle-dot"></i></span></figure></article>
     </div>
   </div>
 </section>
@@ -348,7 +412,8 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
   <div class="wrap center">
     <p class="kicker">Fresh from the studio</p>
     <span class="bar"></span>
-    <h2 class="title">Want to see more?</h2>
+    <h2 class="title two"><span>Want to</span><em>see more?</em></h2>
+    <div class="beat" aria-hidden="true"><span class="fill"></span><span class="mallet"><svg viewBox="0 0 64 40"><rect x="4" y="17" width="44" height="5" rx="2.5" fill="#4a1631"/><circle cx="52" cy="19.5" r="9" fill="#e2ae45"/><circle cx="49" cy="16.5" r="3" fill="#f6d488"/></svg></span><i class="fa-solid fa-music mark"></i></div>
     <div class="posts" style="text-align:left">
       <a class="post" href="https://www.instagram.com/daaarthouse/"><img src="img/post-1.jpg" alt="Handpan class in the orange room" style="object-position:60% 50%"><span class="play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><div><time>12.9K views</time><h4>Handpan classes</h4><small>Watch on Instagram</small></div></a>
       <a class="post" href="https://www.instagram.com/daaarthouse/"><img src="img/post-2.jpg" alt="Group photo of a handpan class with their instruments" style="object-position:50% 50%"><span class="play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><div><time>3,562 views</time><h4>Group handpan classes</h4><small>Watch on Instagram</small></div></a>
@@ -393,7 +458,8 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
   <div class="wrap center">
     <p class="kicker">We make you play. Want to?</p>
     <span class="bar"></span>
-    <h2 class="title">Choose your class</h2>
+    <h2 class="title two"><span>Choose</span><em>your class</em></h2>
+    <div class="beat" aria-hidden="true"><span class="fill"></span><span class="mallet"><svg viewBox="0 0 64 40"><rect x="4" y="17" width="44" height="5" rx="2.5" fill="#4a1631"/><circle cx="52" cy="19.5" r="9" fill="#e2ae45"/><circle cx="49" cy="16.5" r="3" fill="#f6d488"/></svg></span><i class="fa-solid fa-music mark"></i></div>
     <div class="price">
       <div class="pc"><h5>Kids rhythm</h5><span class="sub">Ages 7 to 12, one term</span><div class="amt">$240 <small>/ term</small></div><ul><li>45 min weekly class</li><li>Drums provided</li><li>Rhythm games</li></ul><a class="btn2" href="#contact">Enroll now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
       <div class="pc"><h5>Daf group</h5><span class="sub">All levels, one term</span><div class="amt">$260 <small>/ term</small></div><ul><li>75 min weekly class</li><li>Studio dafs</li><li>Group performance</li></ul><a class="btn2" href="#contact">Enroll now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
@@ -589,6 +655,42 @@ p{max-width:62ch}
 @media(max-width:760px){.count:nth-child(2){border-right:0}}
 </style>
 
+<style>
+/* ===== Toothopia-inspired pieces ===== */
+.title.two span,.title.two em{display:block}
+.title.two em{font-style:italic;font-weight:500;color:var(--rose);padding-left:1.4em}
+.center .title.two span{transform:translateX(-.55em)}
+.center .title.two em{padding-left:0;transform:translateX(.75em)}
+.band .title.two em{color:var(--rose)}
+/* stacking cards */
+.band{overflow:clip}.hasnotes{overflow:clip}
+.stack{position:relative;margin-top:56px;text-align:left}
+.sc{position:sticky;background:#fff;border:1px solid var(--hair);border-radius:28px;box-shadow:0 30px 60px -40px #2e0c1e70;padding:150px 52px 52px;margin-bottom:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:end;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.sc:nth-child(1){top:96px}.sc:nth-child(2){top:118px}.sc:nth-child(3){top:140px}
+.sc .big{position:absolute;left:40px;top:4px;font:500 clamp(90px,13vw,190px)/1 var(--head);color:#4a16310d;white-space:nowrap;pointer-events:none}
+.sc .par{position:absolute;right:52px;top:108px;font:italic 500 18px var(--text);color:var(--mute)}
+.sc .tag{font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin:0 0 10px}
+.sc h3{font:500 clamp(34px,3.4vw,46px)/1.05 var(--head);color:var(--plum);margin:0 0 16px}
+.sc p{margin:0 0 22px}
+.sc .more{font:500 13px var(--body);letter-spacing:.04em;color:var(--plum);border-bottom:1px solid var(--plum);padding-bottom:3px}
+.sc .more i{font-size:11px;margin-left:6px}
+.sc-i{position:relative;margin:0}
+.sc-i img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+.badge{position:absolute;right:-14px;top:-14px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 8px 20px -8px #0005;display:grid;place-items:center;color:var(--rose);font-size:17px}
+@media(max-width:860px){.sc{position:relative;top:auto!important;grid-template-columns:minmax(0,1fr);padding:110px 26px 30px;gap:24px}.sc .big{left:22px;font-size:84px}.sc .par{right:26px;top:80px;font-size:16px}.sc-i{order:-1}}
+/* beat line */
+.beat{position:relative;height:46px;margin:30px 0 56px;background:radial-gradient(circle,var(--gold) 1.3px,transparent 1.8px) 0 50%/10px 6px repeat-x}
+.beat .fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;width:0;background:var(--rose)}
+.beat .mallet{position:absolute;top:50%;left:0;width:56px;height:36px;margin:-34px 0 0 -6px;transform-origin:10% 60%}
+.beat .mallet svg{width:100%;height:100%}
+.beat .mark{position:absolute;left:50%;top:100%;margin:6px 0 0 -8px;color:var(--rose);font-size:16px}
+/* expanding class strip */
+#classes{clip-path:inset(0 var(--cx,0px) round var(--cr,0px));will-change:clip-path}
+/* grayscale reels that come to colour */
+.post img{filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .6s}
+.post:hover img{filter:none}
+@media (prefers-reduced-motion:reduce){.lit .w{color:var(--plum)!important}#classes{clip-path:none}}
+</style>
 <script>
 {
 const slides = [...document.querySelectorAll('.slide')], dots = document.getElementById('dots');
@@ -674,9 +776,58 @@ secs.forEach(x => spy.observe(x));
 // reveal blocks as they scroll into view
 if (!calm && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js');
-  const groups = ['.intro .grid>*','.count','.feat .grid>*','.feats>div','.tile','.love .grid>*','.team>div','.post','.pc','.fg>div','.center>.kicker','.center>.title'];
+  const groups = ['.intro .grid>*','.count','.feat .grid>*','.feats>div','.tile','.love .grid>*','.picks a','.jump','.post','.pc','.fg>div','.center>.kicker','.center>.title'];
   const rv = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; rv.unobserve(en.target); en.target.classList.add('in'); setTimeout(() => { en.target.classList.remove('rv','in'); en.target.style.removeProperty('--d'); }, 1800); }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
   groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (el.classList.contains('rv')) return; el.classList.add('rv'); el.style.setProperty('--d', ([...el.parentNode.children].indexOf(el) % 5 * .12) + 's'); rv.observe(el); }));
+}
+
+// ===== Toothopia-inspired scroll effects =====
+{
+  const calm2 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  // word-by-word statement
+  const lit = document.getElementById('lit');
+  lit.innerHTML = lit.textContent.trim().split(/\s+/).map(w => '<span class="w">' + w + '</span>').join(' ');
+  const words = [...lit.querySelectorAll('.w')];
+  // stacking cards
+  const cards = [...document.querySelectorAll('.sc')];
+  // beat lines
+  const beats = [...document.querySelectorAll('.beat')];
+  const strip = document.getElementById('classes');
+  let busy = false;
+  const frame = () => { busy = false;
+    const H = innerHeight;
+    // statement: lights up between 85% and 35% of the screen
+    const r = lit.getBoundingClientRect(), p = calm2 ? 1 : clamp((H * .85 - r.top) / (r.height + H * .5));
+    const n = p * words.length;
+    words.forEach((w, k) => { w.classList.toggle('on', k < n - 5); w.classList.toggle('hot', k >= n - 5 && k < n); });
+    // earlier cards shrink a little as the next one covers them
+    cards.forEach((c, k) => {
+      const next = cards[k + 1]; if (!next || calm2 || getComputedStyle(c).position !== 'sticky') { c.style.transform = ''; c.style.filter = ''; return; }
+      const cr = c.getBoundingClientRect(), nr = next.getBoundingClientRect();
+      const cover = clamp((cr.bottom - nr.top) / cr.height);
+      c.style.transform = 'scale(' + (1 - cover * .06).toFixed(3) + ')';
+      c.style.filter = 'brightness(' + (1 - cover * .06).toFixed(3) + ')';
+    });
+    // mallet travels along the dotted line
+    beats.forEach(b => {
+      const br = b.getBoundingClientRect(), bp = calm2 ? 1 : clamp((H * .9 - br.top) / (H * .55));
+      const w = b.clientWidth, x = bp * (w - 50);
+      b.querySelector('.fill').style.width = x + 'px';
+      const m = b.querySelector('.mallet');
+      m.style.left = x + 'px';
+      m.style.transform = 'rotate(' + (Math.sin(bp * Math.PI * 14) * 14 - 6).toFixed(1) + 'deg)';
+    });
+    // class strip opens from an inset card to full width
+    if (!calm2) {
+      const sr = strip.getBoundingClientRect(), sp = clamp((H - sr.top) / (H * .7));
+      strip.style.setProperty('--cx', ((1 - sp) * Math.min(90, innerWidth * .07)).toFixed(1) + 'px');
+      strip.style.setProperty('--cr', ((1 - sp) * 28).toFixed(1) + 'px');
+    }
+  };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(frame); } }, {passive:true});
+  addEventListener('resize', frame);
+  frame();
 }
 
 // count-up on the counters when they scroll into view
