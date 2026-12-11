@@ -112,9 +112,6 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
 .dots{position:absolute;bottom:30px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
 .dots button{width:14px;height:14px;border-radius:50%;border:0;background:#ffffff80;cursor:pointer;padding:0}
 .dots button[aria-current=true]{background:var(--gold)}
-.timer{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:5}
-.timer.run{animation:timer 6.5s linear forwards}
-@keyframes timer{to{transform:scaleX(1)}}
 .arrows button{position:absolute;top:50%;z-index:5;width:52px;height:52px;border:2px solid #ffffffb0;background:#14090f55;color:#fff;font-size:17px;cursor:pointer;transform:translateY(-50%)}
 .arrows .prev{left:24px}.arrows .next{right:24px}
 @media(max-width:700px){.arrows{display:none}}
@@ -134,7 +131,6 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
   </div>
   <div class="arrows"><button class="prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button><button class="next" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button></div>
   <div class="dots" id="dots"></div>
-  <span class="timer" id="timer"></span>
 </section>
 
 <style>
@@ -150,9 +146,9 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
 .picks a i{font-size:12px;color:var(--rose);transition:transform .25s}
 .picks a:hover{border-color:var(--gold);background:var(--cream);transform:translateY(-2px)}
 .picks a:hover i{transform:translateX(4px)}
-.hero .dots{bottom:118px}.hero .timer{bottom:92px}
+.hero .dots{bottom:118px}
 @media(max-width:900px){.scard{grid-template-columns:minmax(0,1fr);padding:30px 24px;gap:22px}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.start{margin-top:-48px;padding:0 12px}.picks a{min-height:60px;font-size:18px;padding:0 14px}.hero .dots{bottom:70px}.hero .timer{bottom:48px}}
+@media(max-width:560px){.start{margin-top:-48px;padding:0 12px}.picks a{min-height:60px;font-size:18px;padding:0 14px}.hero .dots{bottom:70px}}
 </style>
 <div class="start">
   <div class="scard">
@@ -701,8 +697,8 @@ const go = n => {
   slides.forEach((s, k) => s.classList.toggle('on', k === i));
   dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
 };
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, bar = document.getElementById('timer');
-const auto = () => { clearInterval(timer); if (calm) return; bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); timer = setInterval(() => { go(i + 1); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }, 6500); };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const auto = () => { clearInterval(timer); if (calm) return; timer = setInterval(() => go(i + 1), 6500); };
 const hero = document.querySelector('.hero'); let sx = null;
 hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
 hero.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { go(i + (dx < 0 ? 1 : -1)); auto(); } });
