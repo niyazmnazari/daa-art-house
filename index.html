@@ -314,6 +314,7 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
 @media(max-width:900px){.strip{grid-template-columns:repeat(6,minmax(0,1fr))}.strip .tile{grid-column:span 2;aspect-ratio:3/4}.strip .tile:nth-child(n+4){grid-column:span 3;aspect-ratio:4/3}}
 @media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .tile,.strip .tile:nth-child(n+4){grid-column:auto;aspect-ratio:4/5}.strip .tile:nth-child(5){grid-column:1/-1;aspect-ratio:16/10}}
 </style>
+<div class="stripwrap">
 <section id="classes" aria-label="Classes">
   <div class="strip">
     <a class="tile" href="#plans"><img src="img/strip-handpan.jpg" alt="Hands playing a handpan" style="object-position:50% 70%"><h3>Handpan<span>Level 1 and 2</span></h3><em>Register <i class="fa-solid fa-arrow-right"></i></em></a>
@@ -323,6 +324,7 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
     <a class="tile" href="#plans"><img src="img/strip-workshop.jpg" alt="A large group handpan class" style="object-position:50% 50%"><h3>Group classes<span>Handpan ensembles</span></h3><em>Register <i class="fa-solid fa-arrow-right"></i></em></a>
   </div>
 </section>
+</div>
 
 <style>
 .love .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.8fr);gap:44px;align-items:center}
@@ -689,6 +691,8 @@ p{max-width:62ch}
 .beat .mark{position:absolute;left:50%;top:100%;margin:6px 0 0 -8px;color:var(--rose);font-size:16px}
 /* expanding class strip */
 #classes{clip-path:inset(0 var(--cx,0px) round var(--cr,0px));will-change:clip-path}
+.stripwrap{background:linear-gradient(var(--cream) 50%,#fff 50%);padding:70px 0 0}
+.feat.sec{padding-bottom:60px}
 /* grayscale reels that come to colour */
 .post img{filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .6s}
 .post:hover img{filter:none}
