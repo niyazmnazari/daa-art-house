@@ -179,24 +179,23 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
 </style>
 
 <style>
-.stmt .grid{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:40px;align-items:start}
-.stmt .lbl{display:flex;align-items:center;gap:8px;font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--plum);margin-top:16px}
+.stmt .grid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.stmt .lbl{display:flex;align-items:center;justify-content:center;gap:8px;font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--plum);margin:0}
 .stmt .lbl i{color:var(--gold)}
-.lit{font:500 clamp(30px,3.5vw,50px)/1.22 var(--head);color:var(--plum);margin:0;max-width:none}
+.lit{font:500 clamp(28px,3.3vw,48px)/1.25 var(--head);color:var(--plum);margin:0 auto;max-width:960px;text-wrap:balance}
 .lit .w{color:#e3d9dc;transition:color .35s}
 .lit .w.on{color:var(--plum)}
 .lit .w.hot{color:var(--rose);font-style:italic}
 .jump{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:40px}
 .jump a{font:500 13px var(--body);letter-spacing:.04em;color:var(--plum);border-bottom:1px solid var(--plum);padding-bottom:3px}
 .jump a:hover{color:var(--rose);border-color:var(--rose)}
-@media(max-width:760px){.stmt .grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:760px){.stmt .grid{gap:14px}}
 </style>
-<section class="sec stmt" style="padding-top:110px;padding-bottom:40px">
+<section class="sec stmt" style="padding-top:110px;padding-bottom:100px">
   <div class="wrap grid">
     <p class="lbl"><i class="fa-solid fa-music" aria-hidden="true"></i>About Daa Art</p>
     <div>
       <p class="lit" id="lit">Daa Art House is a handpan and percussion academy with two studios north of Toronto. You sit in a circle, take a drum, and by the end of your first class you are playing a real groove with everyone around you.</p>
-      <div class="jump"><a href="#classes">Classes</a><a href="#plans">Plans</a><a href="https://www.instagram.com/daaarthouse/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
   </div>
 </section>
@@ -772,7 +771,7 @@ secs.forEach(x => spy.observe(x));
 // reveal blocks as they scroll into view
 if (!calm && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js');
-  const groups = ['.intro .grid>*','.count','.feat .grid>*','.feats>div','.tile','.love .grid>*','.picks a','.jump','.post','.pc','.fg>div','.center>.kicker','.center>.title'];
+  const groups = ['.intro .grid>*','.count','.feat .grid>*','.feats>div','.tile','.love .grid>*','.picks a','.post','.pc','.fg>div','.center>.kicker','.center>.title'];
   const rv = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; rv.unobserve(en.target); en.target.classList.add('in'); setTimeout(() => { en.target.classList.remove('rv','in'); en.target.style.removeProperty('--d'); }, 1800); }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
   groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (el.classList.contains('rv')) return; el.classList.add('rv'); el.style.setProperty('--d', ([...el.parentNode.children].indexOf(el) % 5 * .12) + 's'); rv.observe(el); }));
 }
