@@ -268,7 +268,15 @@ h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);font-weight:700}
 @media(max-width:860px){.feat .grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.feats{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="sec feat" style="padding-top:60px">
+<style>
+.orn{position:relative;height:96px;background:linear-gradient(#fff 50%,var(--cream) 50%);display:grid;place-items:center;margin-top:16px}
+.orn::before{content:"";position:absolute;left:max(5vw,20px);right:max(5vw,20px);top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent)}
+.orn span{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;border:1px solid var(--gold);box-shadow:0 0 0 8px #fff,0 0 0 9px #e2ae4555}
+.orn svg{width:30px;height:30px}
+.feat{background:var(--cream)}
+</style>
+<div class="orn" aria-hidden="true"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="#e2ae45"/><path d="M12 3.2a8.8 8.8 0 1 1 0 17.6" fill="none" stroke="#a3455e" stroke-width="1.6" stroke-linecap="round"/><path d="M12 .8a11.2 11.2 0 1 1 0 22.4" fill="none" stroke="#e2ae45" stroke-width="1" stroke-linecap="round" opacity=".7"/></svg></span></div>
+<section class="sec feat" style="padding-top:90px">
   <div class="wrap grid">
     <div class="cut">
       <svg class="geo" viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true" id="geo"></svg>
